@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WHITE UKRAINE | MTA RP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ОСНОВНІ НАЛАШТУВАННЯ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #000;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2;
+        }
+
+        /* --- ЕКРАН ЗАВАНТАЖЕННЯ (PRELOADER) --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader-text {
+            color: white;
+            font-size: 15px;
+            font-weight: 200;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            opacity: 0.9;
+            padding-left: 10px;
+        }
+
+        .progress-container {
+            width: 300px;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: #1e73be;
+            box-shadow: 0 0 12px #1e73be;
+            animation: progressAnim 3.5s linear forwards;
+        }
+
+        @keyframes progressAnim {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .preloader-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* --- СЛАЙДИ СТОРІНКИ --- */
+        #main-site {
+            width: 100%;
+            display: block;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+
+        .site-visible {
+            opacity: 1 !important;
+        }
+
+        .slide-section {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 80px;
+            background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 100%;
+        }
+
+        /* ПЕРШИЙ СЛАЙД */
+        #slide-top {
+            background: url("{{ url_for('static', filename='bg.png') }}") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .main-header-container {
+            position: relative;
+            z-index: 5;
+            margin-top: 25vh; /* Опускає блок нижче центру, щоб не заважати віджетам спільноти */
+        }
+
+        .logo-text {
+            font-size: 58px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 16px;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 0, 0, 0.9);
+            padding-left: 16px;
+            margin-bottom: 10px;
+        }
+
+        #slide-about {
+            background-color: #060709;
+            border-top: 1px solid rgba(30, 115, 190, 0.2);
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(30, 115, 190, 0.06) 0%, transparent 50%),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        #slide-key-roles {
+            background-color: #080a0f;
+            border-top: 1px solid rgba(30, 115, 190, 0.2);
+        }
+
+        #slide-quote {
+            background-color: #050608;
+            border-top: 1px solid rgba(30, 115, 190, 0.2);
+        }
+
+        #slide-features {
+            background-color: #0b0d13;
+            border-top: 1px solid rgba(30, 115, 190, 0.2);
+        }
+
+        #slide-qa {
+            background-color: #06070a;
+            border-top: 1px solid rgba(30, 115, 190, 0.2);
+        }
+
+        .slide-container {
+            position: relative;
+            z-index: 5;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .slide-title {
+            font-size: 34px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: #ffffff;
+            margin-bottom: 55px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: #1e73be;
+            box-shadow: 0 0 8px #1e73be;
+        }
+
+        /* СЛАЙД: ПРО ПРОЕКТ */
+        .about-layout {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .about-text-cell {
+            width: 52%;
+            text-align: left;
+            padding-right: 50px;
+            vertical-align: middle;
+        }
+
+        .about-image-cell {
+            width: 48%;
+            vertical-align: middle;
+        }
+
+        .about-text-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #1e73be;
+            padding: 35px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        .slide-descr {
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.5px;
+        }
+        
+        .slide-descr strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .roles-list {
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .roles-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .roles-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: #1e73be;
+            text-shadow: 0 0 8px #1e73be;
+            font-size: 14px;
+        }
+
+        .about-img-box {
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            display: block;
+            transition: all 0.5s ease;
+        }
+
+        .about-img-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .about-img-box:hover {
+            border-color: rgba(30, 115, 190, 0.5);
+            box-shadow: 0 15px 40px rgba(30, 115, 190, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .about-img-box:hover img {
+            transform: scale(1.05);
+        }
+
+        /* СЛАЙД: КЛЮЧОВІ РОЛІ */
+        .tiled-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .tile {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 50px 30px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .tile:hover {
+            background: rgba(30, 115, 190, 0.08);
+            border-color: #1e73be;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(30, 115, 190, 0.1);
+        }
+
+        .tile .icon {
+            font-size: 48px;
+            color: #1e73be;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px rgba(30, 115, 190, 0.4));
+        }
+
+        .tile h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .tile p {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            font-weight: 300;
+            text-align: center;
+        }
+
+        /* СЛАЙД: ЦИТАТА */
+        .quote-layout {
+            max-width: 900px;
+            text-align: left;
+            margin: 0 auto;
+        }
+
+        .quote-layout blockquote {
+            font-size: 36px;
+            font-weight: 500;
+            line-height: 1.5;
+            margin: 0;
+            padding-left: 80px;
+            position: relative;
+            color: #ffffff;
+            border: none;
+        }
+
+        .quote-layout blockquote::before {
+            content: '\f10d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 45px;
+            color: #1e73be;
+            opacity: 0.9;
+        }
+
+        .quote-layout cite {
+            display: block;
+            margin-top: 35px;
+            margin-left: 80px;
+            font-style: normal;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e73be;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* СЛАЙД: ЗАПИТАННЯ */
+        .qa-layout {
+            text-align: left;
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .qa-layout h2 {
+            font-size: 85px;
+            font-weight: 700;
+            color: #1e73be;
+            margin: 0 0 15px 0;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .qa-layout p {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 45px;
+            font-weight: 400;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+            width: fit-content;
+        }
+
+        .contact-item i {
+            margin-right: 18px;
+            width: 25px;
+            text-align: center;
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item.ds-link i { color: #5865F2; }
+        .contact-item.tg-link i { color: #26A5E4; }
+
+        .contact-item:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-item:hover i {
+            transform: scale(1.15);
+        }
+
+        /* ЕЛЕМЕНТИ НАВІГАЦІЇ ТА СТРІЛКИ */
+        .scroll-hint {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: rgba(255, 255, 255, 0.5);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-8px); }
+            60% { transform: translateY(-4px); }
+        }
+
+        .nav-tabs {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 50;
+        }
+
+        .tab-btn {
+            padding: 13px 35px;
+            background: rgba(4, 5, 7, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.65);
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            font-weight: 400;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn:hover {
+            border-color: #1e73be;
+            color: #ffffff;
+            background: rgba(30, 115, 190, 0.2);
+            box-shadow: 0 0 20px rgba(30, 115, 190, 0.4);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-text">Завантаження</div>
+        <div class="progress-container">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    <div id="main-site">
+        
+        <section id="slide-top" class="slide-section">
+            <div class="overlay"></div>
+            <div class="main-header-container">
+                <h1 class="logo-text">WHITE UKRAINE</h1>
+            </div>
+            <div class="scroll-hint">Листайте вниз ↓</div>
+        </section>
+
+        <section id="slide-about" class="slide-section">
+            <div class="slide-container">
+                <h2 class="slide-title">Про проект</h2>
+                <table class="about-layout">
+                    <tr>
+                        <td class="about-text-cell">
+                            <div class="about-text-card">
+                                <p class="slide-descr">
+                                    <strong>White Ukraine</strong> — це унікальний всесвіт та інтерактивна віртуальна гра, де українська атмосфера поєднується з передовими ігровими механіками, автоматизованими роботами та 
+                                    <span style="color: #1e73be; font-weight: 500;">реальним заробітком ігрової валюти</span>. 
+                                    <br><br>
+                                    Тут немає жодних обмежень. Ти можеш обрати будь-яку життєву стежку та побудувати власну імперію:
+                                </p>
+                                <ul class="roles-list">
+                                    <li>Мужній та справедливий поліцейський</li>
+                                    <li>Впливовий та успішний бізнесмен</li>
+                                    <li>Популярний та харизматичний ютубер</li>
+                                </ul>
+                            </div>
+                        </td>
+                        <td class="about-image-cell">
+                            <div class="about-img-box">
+                                <img src="{{ url_for('static', filename='about-city.webp') }}" alt="White Ukraine City">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+
+        <section id="slide-key-roles" class="slide-section">
+            <div class="slide-container">
+                <h2 class="slide-title">Ключові ролі</h2>
+                <div class="tiled-content">
+                    <div class="tile">
+                        <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>ПОЛІЦІЯ</h3>
+                        <p>Захищай порядок, патрулюй вулиці та борись із криміналом у лавах НПУ чи СБУ.</p>
+                    </div>
+                    <div class="tile">
+                        <div class="icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>БІЗНЕС</h3>
+                        <p>Будуй власну імперію, керуй підприємствами та стань найбагатшою людиною штату.</p>
+                    </div>
+                    <div class="tile">
+                        <div class="icon"><i class="fa-solid fa-display"></i></div>
+                        <h3>МЕДІА</h3>
+                        <p>Стань зіркою White Ukraine, створюй контент та залучай тисячі глядачів до гри.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-quote" class="slide-section">
+            <div class="slide-container">
+                <div class="quote-layout">
+                    <blockquote>
+                        "У White Ukraine ми не просто граємо в життя — ми створюємо власну історію в серці віртуальної України."
+                    </blockquote>
+                    <cite>— КОМАНДА РОЗРОБНИКІВ</cite>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-features" class="slide-section">
+            <div class="slide-container">
+                <h2 class="slide-title">Чому саме ми?</h2>
+                <p class="slide-descr" style="max-width: 850px; margin: 0 auto; font-size: 17px; line-height: 2.0; text-align: center;">
+                    Ми пропонуємо максимально оптимізований ігровий клієнт, чуйну та досвідчену команду адміністрації, регулярні глобальні оновлення та абсолютну свободу вибору. Керуй організаціями, змагайся за лідерство або створюй унікальний контент разом із <strong>White Ukraine</strong>.
+                </p>
+            </div>
+        </section>
+
+        <section id="slide-qa" class="slide-section">
+            <div class="slide-container">
+                <div class="qa-layout">
+                    <h2>ЗАПИТАННЯ?</h2>
+                    <p>Приєднуйся до нашої спільноти в Discord та Telegram.</p>
+                    
+                    <div class="contact-info">
+                        <a href="https://discord.gg/2YMkzw9Ea" target="_blank" class="contact-item ds-link">
+                            <i class="fa-brands fa-discord"></i> Наш Discord сервер
+                        </a>
+                        
+                        <a href="https://t.me/white_ukrai" target="_blank" class="contact-item tg-link">
+                            <i class="fa-solid fa-paper-plane"></i> GTA SA | WHITE UKRAINE
+                        </a>
+                        
+                        <a href="https://t.me/media_whiteukraine" target="_blank" class="contact-item tg-link">
+                            <i class="fa-solid fa-hashtag"></i> MEDIA • WHITE UKRAINE
+                        </a>
+                        
+                        <a href="https://t.me/dev_white_ukr" target="_blank" class="contact-item tg-link">
+                            <i class="fa-solid fa-code"></i> Офіційний канал розробників • WHITE UKRAINE
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="nav-tabs">
+            <a href="#slide-top" class="tab-btn">Головна</a>
+            <a href="#slide-about" class="tab-btn">Про проект</a>
+            <a href="#slide-key-roles" class="tab-btn">Ролі</a>
+            <a href="https://google.com" target="_blank" class="tab-btn">Форум</a>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            document.getElementById('preloader').classList.add('preloader-hidden');
+            document.getElementById('main-site').classList.add('site-visible');
+            document.body.style.overflowY = "auto";
+        }, 3500);
+
+        document.body.style.overflowY = "hidden";
+    </script>
+
+</body>
+</html>
